@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitForge Pro — Complete Transformation Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f4ef;
+  --bg2: #efeae2;
+  --white: #ffffff;
+  --card: #ffffff;
+  --border: #e2ddd6;
+  --border2: #ccc6bc;
+  --text: #1a1614;
+  --text2: #4a4540;
+  --muted: #8a837a;
+  --fire: #e8441a;
+  --fire-light: #fff0eb;
+  --fire-mid: #ffd4c4;
+  --leaf: #2d7a4f;
+  --leaf-light: #edf7f2;
+  --sky: #1a5fa8;
+  --sky-light: #e8f1fb;
+  --gold: #c47b0a;
+  --gold-light: #fdf4e3;
+  --plum: #7c3aed;
+  --plum-light: #f3eeff;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.09);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+  --radius: 12px;
+  --radius-sm: 6px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;line-height:1.65;overflow-x:hidden;}
+
+/* ═══════════════════════ HERO ═══════════════════════ */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:60px 24px;position:relative;overflow:hidden;
+  background: linear-gradient(160deg, #fdf9f4 0%, #f0e9df 50%, #e8ddd2 100%);
+}
+.hero-circles{position:absolute;inset:0;pointer-events:none;}
+.hero-circles span{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle, rgba(232,68,26,0.08) 0%, transparent 70%);
+}
+.hero-circles span:nth-child(1){width:700px;height:700px;top:-200px;right:-200px;}
+.hero-circles span:nth-child(2){width:500px;height:500px;bottom:-150px;left:-150px;background:radial-gradient(circle,rgba(45,122,79,0.07) 0%,transparent 70%);}
+.hero-circles span:nth-child(3){width:300px;height:300px;top:40%;left:10%;background:radial-gradient(circle,rgba(26,95,168,0.06) 0%,transparent 70%);}
+
+.hero-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--white);border:1.5px solid var(--border);border-radius:100px;
+  padding:8px 20px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--fire);margin-bottom:32px;box-shadow:var(--shadow-sm);
+  animation:riseUp 0.7s ease both;
+}
+.hero-chip::before{content:'🔥';}
+.hero h1{
+  font-family:'Fraunces',serif;font-size:clamp(60px,11vw,130px);
+  font-weight:900;line-height:0.92;letter-spacing:-2px;
+  animation:riseUp 0.7s 0.15s ease both;
+  color:var(--text);
+}
+.hero h1 em{color:var(--fire);font-style:italic;}
+.hero-desc{
+  font-size:clamp(15px,2vw,18px);color:var(--text2);max-width:580px;
+  margin:28px auto 48px;font-weight:400;line-height:1.7;
+  animation:riseUp 0.7s 0.3s ease both;
+}
+.hero-pills{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  animation:riseUp 0.7s 0.45s ease both;margin-bottom:48px;
+}
+.pill{
+  background:var(--white);border:1.5px solid var(--border2);border-radius:100px;
+  padding:8px 18px;font-size:13px;font-weight:500;color:var(--text2);
+  display:flex;align-items:center;gap:6px;box-shadow:var(--shadow-sm);
+}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:16px;max-width:700px;width:100%;animation:riseUp 0.7s 0.6s ease both;
+}
+.hero-stat{
+  background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius);
+  padding:20px 16px;text-align:center;box-shadow:var(--shadow-sm);
+  transition:transform 0.3s,box-shadow 0.3s;
+}
+.hero-stat:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
+.hero-stat .n{font-family:'Fraunces',serif;font-size:36px;font-weight:700;color:var(--fire);line-height:1;}
+.hero-stat .l{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+@keyframes riseUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:none;}}
+.scroll-cue{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);
+  animation:bob 2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(8px);}}
+
+/* ═══════════════════════ NAV ═══════════════════════ */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(247,244,239,0.92);backdrop-filter:blur(20px);
+  border-bottom:1.5px solid var(--border);padding:14px 24px;
+  display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none;}
+.nav-brand{
+  font-family:'Fraunces',serif;font-size:22px;font-weight:700;
+  color:var(--text);margin-right:20px;flex-shrink:0;white-space:nowrap;
+}
+.nav-brand em{color:var(--fire);font-style:italic;}
+nav a{
+  white-space:nowrap;color:var(--muted);text-decoration:none;
+  font-size:12px;font-weight:600;letter-spacing:0.5px;
+  padding:7px 14px;border-radius:100px;border:1.5px solid transparent;
+  transition:all 0.2s;
+}
+nav a:hover,nav a.active{color:var(--fire);border-color:var(--fire-mid);background:var(--fire-light);}
+
+/* ═══════════════════════ LAYOUT ═══════════════════════ */
+.wrap{max-width:1200px;margin:0 auto;padding:80px 24px;}
+.sec-tag{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;color:var(--fire);margin-bottom:10px;}
+.sec-title{font-family:'Fraunces',serif;font-size:clamp(38px,6vw,72px);font-weight:900;
+  line-height:0.95;margin-bottom:12px;letter-spacing:-1px;}
+.sec-title em{color:var(--fire);font-style:italic;}
+.sec-sub{font-size:15px;color:var(--text2);max-width:600px;margin-bottom:48px;line-height:1.7;}
+.divider{height:1.5px;background:linear-gradient(90deg,transparent,var(--border2),transparent);max-width:100%;margin:0;}
+
+/* ═══════════════════════ CALLOUT BOXES ═══════════════════════ */
+.callout{border-radius:var(--radius);padding:18px 22px;margin-bottom:32px;font-size:14px;line-height:1.7;display:flex;gap:14px;align-items:flex-start;}
+.callout .ico{font-size:22px;flex-shrink:0;margin-top:1px;}
+.callout-fire{background:var(--fire-light);border:1.5px solid var(--fire-mid);color:var(--fire);}
+.callout-leaf{background:var(--leaf-light);border:1.5px solid #b8e0cb;color:var(--leaf);}
+.callout-sky{background:var(--sky-light);border:1.5px solid #b8d4f0;color:var(--sky);}
+.callout-gold{background:var(--gold-light);border:1.5px solid #f0d899;color:var(--gold);}
+.callout strong{display:block;font-weight:700;margin-bottom:4px;}
+
+/* ═══════════════════════ PROFILE CARDS ═══════════════════════ */
+.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
+.p-card{
+  background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);
+  padding:22px;position:relative;overflow:hidden;
+  transition:transform 0.3s,box-shadow 0.3s,border-color 0.3s;
+  box-shadow:var(--shadow-sm);
+}
+.p-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--border2);}
+.p-card-bar{position:absolute;top:0;left:0;right:0;height:3.5px;border-radius:4px 4px 0 0;}
+.p-card .ico{font-size:30px;margin-bottom:14px;}
+.p-card .val{font-family:'Fraunces',serif;font-size:32px;font-weight:700;color:var(--fire);line-height:1;}
+.p-card .key{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+.p-card .desc{font-size:13px;color:var(--text2);margin-top:10px;line-height:1.6;}
+
+/* ═══════════════════════ TABS ═══════════════════════ */
+.tab-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;}
+.tab-btn{
+  font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;
+  padding:9px 20px;border-radius:100px;cursor:pointer;
+  border:1.5px solid var(--border2);background:var(--white);color:var(--muted);
+  transition:all 0.2s;box-shadow:var(--shadow-sm);
+}
+.tab-btn.active{background:var(--fire);color:#fff;border-color:var(--fire);box-shadow:0 4px 14px rgba(232,68,26,0.25);}
+.tab-btn:hover:not(.active){border-color:var(--fire);color:var(--fire);background:var(--fire-light);}
+.tab-pane{display:none;}
+.tab-pane.active{display:block;}
+
+/* ═══════════════════════ DAY CARDS ═══════════════════════ */
+.week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px;}
+.day-card{
+  background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow-sm);
+  transition:transform 0.3s,box-shadow 0.3s;
+}
+.day-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);}
+.day-header{padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1.5px solid var(--border);}
+.dh-left .day-name{font-family:'Fraunces',serif;font-size:26px;font-weight:700;line-height:1;}
+.dh-left .day-type{font-size:12px;font-weight:600;color:var(--muted);margin-top:3px;letter-spacing:0.5px;}
+.day-tag{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;
+  padding:4px 10px;border-radius:100px;letter-spacing:1px;text-transform:uppercase;
+  flex-shrink:0;margin-top:2px;
+}
+.tag-push{background:var(--fire-light);color:var(--fire);border:1px solid var(--fire-mid);}
+.tag-pull{background:var(--leaf-light);color:var(--leaf);border:1px solid #b8e0cb;}
+.tag-legs{background:var(--sky-light);color:var(--sky);border:1px solid #b8d4f0;}
+.tag-full{background:var(--gold-light);color:var(--gold);border:1px solid #f0d899;}
+.tag-core{background:var(--plum-light);color:var(--plum);border:1px solid #d4b8f8;}
+.tag-rest{background:var(--bg2);color:var(--muted);border:1px solid var(--border2);}
+.ex-list{padding:8px 0;}
+.ex-row{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  padding:11px 20px;gap:12px;border-bottom:1px solid var(--bg2);
+  transition:background 0.15s;
+}
+.ex-row:last-child{border-bottom:none;}
+.ex-row:hover{background:var(--bg);}
+.ex-name{font-size:13.5px;font-weight:600;color:var(--text);}
+.ex-target{font-size:11.5px;color:var(--muted);margin-top:2px;}
+.ex-sets{text-align:right;flex-shrink:0;}
+.ex-sets .sets{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:var(--fire);}
+.ex-sets .rest{font-size:10.5px;color:var(--muted);margin-top:2px;}
+.day-footer{padding:12px 20px;background:var(--bg);border-top:1.5px solid var(--border);display:flex;gap:12px;font-size:12px;}
+.df-item{display:flex;align-items:center;gap:5px;color:var(--muted);}
+.df-icon{font-size:14px;}
+.df-val{font-weight:600;color:var(--text2);}
+
+/* ═══════════════════════ FAT LOSS SECTION ═══════════════════════ */
+.fatloss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+.fl-card{
+  background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow-sm);transition:transform 0.3s,box-shadow 0.3s;
+}
+.fl-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
+.fl-area{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.fl-area-ico{font-size:32px;}
+.fl-area-name{font-family:'Fraunces',serif;font-size:22px;font-weight:700;}
+.fl-desc{font-size:13px;color:var(--text2);margin-bottom:16px;line-height:1.6;}
+.fl-exercises{display:flex;flex-direction:column;gap:6px;}
+.fl-ex{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;padding:7px 12px;border-radius:var(--radius-sm);
+  background:var(--bg);font-weight:500;
+}
+.fl-ex::before{content:'→';font-weight:700;color:var(--fire);flex-shrink:0;}
+
+/* ═══════════════════════ STRENGTH SECTION ═══════════════════════ */
+.strength-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.str-card{
+  background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);
+  padding:24px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+  transition:transform 0.3s,box-shadow 0.3s;
+}
+.str-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);}
+.str-card-accent{position:absolute;right:-20px;top:-20px;width:100px;height:100px;border-radius:50%;opacity:0.08;}
+.str-num{font-family:'Fraunces',serif;font-size:56px;font-weight:900;line-height:1;margin-bottom:8px;}
+.str-title{font-size:16px;font-weight:700;margin-bottom:8px;}
+.str-desc{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:16px;}
+.str-prog{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:6px;}
+.str-fill{height:100%;border-radius:3px;}
+.str-prog-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);}
+
+/* ═══════════════════════ PHASE TIMELINE ═══════════════════════ */
+.timeline{display:flex;flex-direction:column;gap:0;}
+.tl-item{display:grid;grid-template-columns:72px 1fr;gap:28px;padding-bottom:36px;position:relative;}
+.tl-item::before{content:'';position:absolute;left:36px;top:60px;bottom:0;width:2px;background:var(--border2);}
+.tl-item:last-child::before{display:none;}
+.tl-dot{
+  width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif;font-size:22px;font-weight:700;
+  border:2.5px solid var(--fire);background:var(--fire-light);color:var(--fire);
+  flex-shrink:0;margin:0 auto;z-index:1;position:relative;
+}
+.tl-box{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);}
+.tl-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fire);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.tl-title{font-family:'Fraunces',serif;font-size:24px;font-weight:700;margin-bottom:8px;}
+.tl-desc{font-size:13.5px;color:var(--text2);line-height:1.7;margin-bottom:14px;}
+.tl-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.tl-chip{font-size:11.5px;font-weight:600;padding:4px 12px;border-radius:100px;background:var(--fire-light);color:var(--fire);border:1px solid var(--fire-mid);}
+.tl-chip.green{background:var(--leaf-light);color:var(--leaf);border-color:#b8e0cb;}
+.tl-chip.blue{background:var(--sky-light);color:var(--sky);border-color:#b8d4f0;}
+.tl-chip.gold{background:var(--gold-light);color:var(--gold);border-color:#f0d899;}
+
+/* ═══════════════════════ SEASON CARDS ═══════════════════════ */
+.season-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+.season-card{
+  background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow-sm);transition:transform 0.3s,box-shadow 0.3s;
+}
+.season-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);}
+.season-header{padding:22px 22px 18px;}
+.season-ico{font-size:44px;margin-bottom:12px;}
+.season-name{font-family:'Fraunces',serif;font-size:30px;font-weight:700;line-height:1;}
+.season-months{font-size:12px;font-weight:600;letter-spacing:1px;margin-top:4px;margin-bottom:12px;}
+.season-desc{font-size:13px;color:var(--text2);line-height:1.6;}
+.season-body{padding:14px 22px 20px;border-top:1.5px solid var(--border);}
+.season-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--bg2);font-size:13px;}
+.season-row:last-child{border-bottom:none;}
+.s-key{color:var(--muted);font-weight:500;}
+.s-val{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;}
+
+/* ═══════════════════════ MEAL CARDS ═══════════════════════ */
+.meal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+.meal-card{
+  background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow-sm);transition:transform 0.3s,box-shadow 0.3s;
+}
+.meal-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
+.meal-header{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--border);}
+.meal-time-label{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;}
+.meal-kcal{font-family:'Fraunces',serif;font-size:26px;font-weight:700;color:var(--fire);}
+.meal-kcal span{font-size:12px;font-family:'Outfit',sans-serif;color:var(--muted);font-weight:400;}
+.meal-items{padding:8px 0;}
+.mi-row{display:flex;gap:12px;align-items:flex-start;padding:10px 18px;border-bottom:1px solid var(--bg2);transition:background 0.15s;}
+.mi-row:last-child{border-bottom:none;}
+.mi-row:hover{background:var(--bg);}
+.mi-ico{font-size:20px;flex-shrink:0;margin-top:1px;}
+.mi-name{font-size:13.5px;font-weight:600;}
+.mi-detail{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.5;}
+.meal-macros{display:flex;padding:12px 18px;background:var(--bg);gap:8px;border-top:1.5px solid var(--border);}
+.mm{text-align:center;flex:1;}
+.mm-val{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;}
+.mm-lbl{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-top:1px;}
+.mm.p .mm-val{color:var(--fire);}
+.mm.c .mm-val{color:var(--gold);}
+.mm.f .mm-val{color:var(--sky);}
+
+/* ═══════════════════════ MACRO BAR ═══════════════════════ */
+.macro-visual{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:32px;box-shadow:var(--shadow-sm);}
+.macro-bar{height:14px;border-radius:7px;overflow:hidden;display:flex;gap:2px;margin:14px 0;}
+.mb-p{background:var(--fire);border-radius:4px;}
+.mb-c{background:var(--gold);border-radius:4px;}
+.mb-f{background:var(--sky);border-radius:4px;}
+.macro-legend{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;}
+.ml-item{display:flex;align-items:center;gap:7px;}
+.ml-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+
+/* ═══════════════════════ BUDGET TABLE ═══════════════════════ */
+.budget-wrap{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);}
+.budget-table{width:100%;border-collapse:collapse;}
+.budget-table th{background:var(--bg2);padding:13px 18px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--fire);}
+.budget-table td{padding:12px 18px;border-bottom:1px solid var(--border);font-size:13.5px;vertical-align:top;color:var(--text);}
+.budget-table tr:hover td{background:var(--bg);}
+.price{font-family:'JetBrains Mono',monospace;color:var(--leaf);font-weight:700;}
+.total-row td{background:var(--fire-light)!important;font-weight:700;border-top:2px solid var(--fire);}
+.total-row .price{color:var(--fire);font-size:18px;}
+.cat-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;margin-left:6px;vertical-align:middle;}
+.cat-p{background:var(--fire-light);color:var(--fire);}
+.cat-c{background:var(--gold-light);color:var(--gold);}
+.cat-f{background:var(--sky-light);color:var(--sky);}
+
+/* ═══════════════════════ TIPS ═══════════════════════ */
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;}
+.tip-card{
+  background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);
+  padding:22px;display:flex;gap:16px;box-shadow:var(--shadow-sm);
+  transition:transform 0.3s,box-shadow 0.3s,border-color 0.3s;
+}
+.tip-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--border2);}
+.tip-ico{font-size:32px;flex-shrink:0;}
+.tip-title{font-size:15px;font-weight:700;margin-bottom:6px;}
+.tip-text{font-size:13px;color:var(--text2);line-height:1.65;}
+
+/* ═══════════════════════ BODY MAP ═══════════════════════ */
+.body-map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:40px;}
+.bm-card{
+  background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);
+  padding:20px;text-align:center;box-shadow:var(--shadow-sm);
+  transition:transform 0.3s,border-color 0.3s;
+}
+.bm-card:hover{transform:translateY(-4px);border-color:var(--fire-mid);}
+.bm-ico{font-size:40px;margin-bottom:10px;}
+.bm-muscle{font-family:'Fraunces',serif;font-size:20px;font-weight:700;margin-bottom:8px;}
+.bm-prog{height:7px;background:var(--border);border-radius:4px;overflow:hidden;margin-bottom:6px;}
+.bm-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--fire),var(--gold));}
+.bm-meta{font-size:12px;color:var(--muted);}
+
+/* ═══════════════════════ SUMMARY BANNER ═══════════════════════ */
+.summary-banner{
+  background:linear-gradient(135deg,var(--fire) 0%,#c0310d 100%);
+  border-radius:var(--radius);padding:40px;color:#fff;
+  display:grid;grid-template-columns:1fr repeat(4,auto);gap:32px;align-items:center;
+  box-shadow:0 8px 32px rgba(232,68,26,0.3);margin-top:48px;
+}
+.sb-text h3{font-family:'Fraunces',serif;font-size:30px;font-weight:700;margin-bottom:6px;}
+.sb-text p{font-size:14px;opacity:0.85;line-height:1.6;}
+.sb-stat{text-align:center;}
+.sb-stat .v{font-family:'Fraunces',serif;font-size:38px;font-weight:700;line-height:1;}
+.sb-stat .l{font-size:11px;opacity:0.75;letter-spacing:1.5px;text-transform:uppercase;margin-top:4px;}
+
+/* ═══════════════════════ REVEAL ANIMATION ═══════════════════════ */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.vis{opacity:1;transform:none;}
+
+/* ═══════════════════════ FOOTER ═══════════════════════ */
+footer{
+  background:var(--text);color:rgba(255,255,255,0.7);
+  padding:48px 24px;text-align:center;
+}
+footer .f-brand{font-family:'Fraunces',serif;font-size:36px;font-weight:700;color:#fff;margin-bottom:8px;}
+footer .f-brand em{color:var(--fire-mid);font-style:italic;}
+footer p{font-size:13px;max-width:500px;margin:8px auto;line-height:1.6;}
+footer .disclaimer{margin-top:16px;font-size:11px;opacity:0.5;}
+
+@media(max-width:680px){
+  .summary-banner{grid-template-columns:1fr 1fr;gap:20px;}
+  .sb-text{grid-column:1/-1;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<div class="hero">
+  <div class="hero-circles"><span></span><span></span><span></span></div>
+  <div class="hero-chip">Complete 12-Month Program · 2025</div>
+  <h1>FULL BODY<br><em>TRANSFORMATION</em></h1>
+  <p class="hero-desc">The only plan you need — muscle building, targeted fat loss, total body strength. Built for a 25-year-old skinny-fat physique with two 10kg dumbbells, at home, on a budget.</p>
+  <div class="hero-pills">
+    <div class="pill">💪 Biceps & Triceps</div>
+    <div class="pill">🦵 Legs & Glutes</div>
+    <div class="pill">🔥 Belly Fat Loss</div>
+    <div class="pill">🏋️ Home Dumbbells</div>
+    <div class="pill">🍛 Indian Meals</div>
+    <div class="pill">₹ Budget Friendly</div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="n">48</div><div class="l">Weeks</div></div>
+    <div class="hero-stat"><div class="n">5×</div><div class="l">Days/Week</div></div>
+    <div class="hero-stat"><div class="n">2×10</div><div class="l">kg Dumbbells</div></div>
+    <div class="hero-stat"><div class="n">150g</div><div class="l">Protein/Day</div></div>
+    <div class="hero-stat"><div class="n">₹170</div><div class="l">Meals/Day</div></div>
+  </div>
+  <div class="scroll-cue">↓ scroll to start</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand"><em>Fit</em>Forge</div>
+  <a href="#profile">Profile</a>
+  <a href="#bodymap">Muscle Map</a>
+  <a href="#workout">Workouts</a>
+  <a href="#fatloss">Fat Loss</a>
+  <a href="#strength">Strength</a>
+  <a href="#phases">Phases</a>
+  <a href="#seasons">Seasons</a>
+  <a href="#meals">Meals</a>
+  <a href="#budget">Budget</a>
+  <a href="#tips">Tips</a>
+</nav>
+
+<!-- ═══════════════════════ PROFILE ═══════════════════════ -->
+<div class="wrap" id="profile">
+  <div class="sec-tag">Your Starting Point</div>
+  <div class="sec-title">Body <em>Profile</em></div>
+  <p class="sec-sub">You are skinny-fat: low muscle mass + some body fat. The strategy is body recomposition — build muscle and lose fat simultaneously. At 25, your hormones are perfect for this.</p>
+
+  <div class="callout callout-fire reveal">
+    <div class="ico">🎯</div>
+    <div><strong>Skinny-Fat Strategy</strong>You don't need to "bulk then cut." At 25 with your body type, you can build muscle AND lose fat at the same time with a high-protein, moderate-calorie approach and progressive training. This is called body recomposition — and it's the most powerful tool available to you right now.</div>
+  </div>
+
+  <div class="profile-grid reveal">
+    <div class="p-card"><div class="p-card-bar" style="background:linear-gradient(90deg,var(--fire),var(--gold))"></div><div class="ico">🧑</div><div class="val">25</div><div class="key">Age</div><div class="desc">Peak testosterone & GH levels. The best possible age to transform your body fast.</div></div>
+    <div class="p-card"><div class="p-card-bar" style="background:linear-gradient(90deg,var(--leaf),var(--sky))"></div><div class="ico">⚖️</div><div class="val">Recomp</div><div class="key">Goal Type</div><div class="desc">Lose fat + build muscle together. Not just weight loss. Building a lean, strong physique.</div></div>
+    <div class="p-card"><div class="p-card-bar" style="background:linear-gradient(90deg,var(--sky),var(--plum))"></div><div class="ico">🏋️</div><div class="val">2×10kg</div><div class="key">Equipment</div><div class="desc">Two fixed dumbbells at home. More than enough for a complete transformation.</div></div>
+    <div class="p-card"><div class="p-card-bar" style="background:linear-gradient(90deg,var(--gold),var(--fire))"></div><div class="ico">🍽️</div><div class="val">~2000</div><div class="key">Kcal / Day</div><div class="desc">Slight deficit for fat loss while eating enough protein to preserve and build muscle.</div></div>
+    <div class="p-card"><div class="p-card-bar" style="background:linear-gradient(90deg,var(--fire),var(--plum))"></div><div class="ico">🥩</div><div class="val">150g+</div><div class="key">Protein / Day</div><div class="desc">1.8–2g per kg of body weight. Protein is your #1 muscle-building and fat-loss tool.</div></div>
+    <div class="p-card"><div class="p-card-bar" style="background:linear-gradient(90deg,var(--plum),var(--sky))"></div><div class="ico">📅</div><div class="val">48 wks</div><div class="key">Duration</div><div class="desc">3 phases across 12 months. Each phase builds on the previous. Sustainable for life.</div></div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- ═══════════════════════ MUSCLE MAP ═══════════════════════ -->
+<div class="wrap" id="bodymap">
+  <div class="sec-tag">Target Muscles</div>
+  <div class="sec-title">Full Body <em>Muscle Map</em></div>
+  <p class="sec-sub">Every major muscle group is trained 2× per week minimum. Arms, legs, chest, back, shoulders and core all receive dedicated focus.</p>
+
+  <div class="body-map-grid reveal">
+    <div class="bm-card"><div class="bm-ico">💪</div><div class="bm-muscle">Biceps</div><div class="bm-prog"><div class="bm-fill" style="width:95%"></div></div><div class="bm-meta">Curls · Hammer · Concentration</div></div>
+    <div class="bm-card"><div class="bm-ico">🦾</div><div class="bm-muscle">Triceps</div><div class="bm-prog"><div class="bm-fill" style="width:95%"></div></div><div class="bm-meta">Extensions · Kickbacks · Dips</div></div>
+    <div class="bm-card"><div class="bm-ico">🏔️</div><div class="bm-muscle">Shoulders</div><div class="bm-prog"><div class="bm-fill" style="width:90%"></div></div><div class="bm-meta">Press · Lateral · Front · Rear</div></div>
+    <div class="bm-card"><div class="bm-ico">🛡️</div><div class="bm-muscle">Chest</div><div class="bm-prog"><div class="bm-fill" style="width:85%"></div></div><div class="bm-meta">Floor Press · Fly · Push-Ups</div></div>
+    <div class="bm-card"><div class="bm-ico">🦅</div><div class="bm-muscle">Back</div><div class="bm-prog"><div class="bm-fill" style="width:88%"></div></div><div class="bm-meta">Rows · Deadlifts · Pullovers</div></div>
+    <div class="bm-card"><div class="bm-ico">🦵</div><div class="bm-muscle">Quads</div><div class="bm-prog"><div class="bm-fill" style="width:92%"></div></div><div class="bm-meta">Squats · Lunges · Step-Ups</div></div>
+    <div class="bm-card"><div class="bm-ico">🍑</div><div class="bm-muscle">Glutes</div><div class="bm-prog"><div class="bm-fill" style="width:90%"></div></div><div class="bm-meta">Deadlifts · Bridges · Split Squat</div></div>
+    <div class="bm-card"><div class="bm-ico">🏃</div><div class="bm-muscle">Hamstrings</div><div class="bm-prog"><div class="bm-fill" style="width:85%"></div></div><div class="bm-meta">Romanian DL · Nordic Curl</div></div>
+    <div class="bm-card"><div class="bm-ico">🌊</div><div class="bm-muscle">Core & Abs</div><div class="bm-prog"><div class="bm-fill" style="width:90%"></div></div><div class="bm-meta">Plank · Crunch · Dead Bug</div></div>
+    <div class="bm-card"><div class="bm-ico">🦶</div><div class="bm-muscle">Calves</div><div class="bm-prog"><div class="bm-fill" style="width:80%"></div></div><div class="bm-meta">Calf Raise · Single-Leg Raise</div></div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- ═══════════════════════ WORKOUTS ═══════════════════════ -->
+<div class="wrap" id="workout">
+  <div class="sec-tag">Home Dumbbell Program</div>
+  <div class="sec-title">Weekly <em>Workouts</em></div>
+  <p class="sec-sub">Three progressive phases. Each builds on the last. All exercises done at home with two 10kg dumbbells — plus bodyweight when needed.</p>
+
+  <div class="callout callout-gold reveal">
+    <div class="ico">⚡</div>
+    <div><strong>Progressive Overload with Fixed Weights</strong>Since you have 10kg dumbbells, increase difficulty by: adding 1–2 reps weekly · slowing tempo to 3 seconds down / 1 second up · reducing rest time by 5–10s · adding a 1-second squeeze/pause at peak contraction. This keeps your muscles constantly challenged.</div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('p1',this)">Phase 1 — Foundation (Wk 1–12)</button>
+    <button class="tab-btn" onclick="switchTab('p2',this)">Phase 2 — Hypertrophy (Wk 13–28)</button>
+    <button class="tab-btn" onclick="switchTab('p3',this)">Phase 3 — Strength (Wk 29–48)</button>
+  </div>
+
+  <!-- ── PHASE 1 ── -->
+  <div id="p1" class="tab-pane active reveal">
+    <div class="callout callout-leaf" style="margin-bottom:24px">
+      <div class="ico">🌱</div>
+      <div><strong>Phase 1 Goal: Foundation + Recomposition</strong>3 full-body workouts per week. Learn movement patterns. Activate dormant muscles. Lose fat while adding your first kilos of muscle. Calorie deficit of 200–300 kcal.</div>
+    </div>
+    <div class="week-grid">
+
+      <div class="day-card">
+        <div class="day-header">
+          <div class="dh-left"><div class="day-name">Monday</div><div class="day-type">Full Body A — Push Focus</div></div>
+          <span class="day-tag tag-full">FULL</span>
+        </div>
+        <div class="ex-list">
+          <div class="ex-row"><div><div class="ex-name">Goblet Squat</div><div class="ex-target">Quads · Glutes · Core</div></div><div class="ex-sets"><div class="sets">3 × 12</div><div class="rest">Rest 60s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Romanian Deadlift</div><div class="ex-target">Hamstrings · Glutes · Lower Back</div></div><div class="ex-sets"><div class="sets">3 × 10</div><div class="rest">Rest 75s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Dumbbell Floor Press</div><div class="ex-target">Chest · Triceps · Front Delts</div></div><div class="ex-sets"><div class="sets">3 × 10</div><div class="rest">Rest 60s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Dumbbell Shoulder Press</div><div class="ex-target">Shoulders · Triceps</div></div><div class="ex-sets"><div class="sets">3 × 10</div><div class="rest">Rest 60s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Tricep Overhead Extension</div><div class="ex-target">Triceps Long Head</div></div><div class="ex-sets"><div class="sets">3 × 12</div><div class="rest">Rest 45s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Plank Hold</div><div class="ex-target">Core · Abs · Stability</div></div><div class="ex-sets"><div class="sets">3 × 30s</div><div class="rest">Rest 30s</div></div></div>
+        </div>
+        <div class="day-footer"><div class="df-item"><span class="df-icon">⏱️</span><span class="df-val">45 min</span></div><div class="df-item"><span class="df-icon">🔥</span><span class="df-val">~300 kcal</span></div></div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div class="dh-left"><div class="day-name">Tuesday</div><div class="day-type">Active Recovery</div></div>
+          <span class="day-tag tag-rest">REST</span>
+        </div>
+        <div class="ex-list">
+          <div class="ex-row"><div><div class="ex-name">Brisk Walk</div><div class="ex-target">Low-intensity fat burn · NEAT calories</div></div><div class="ex-sets"><div class="sets">30–40 min</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Full Body Stretch</div><div class="ex-target">Hamstrings · Hip Flexors · Chest</div></div><div class="ex-sets"><div class="sets">15 min</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Deep Breathing</div><div class="ex-target">Cortisol reduction · Recovery</div></div><div class="ex-sets"><div class="sets">5 min</div></div></div>
+        </div>
+        <div class="day-footer"><div class="df-item"><span class="df-icon">😴</span><span class="df-val">Recovery day — eat at maintenance</span></div></div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div class="dh-left"><div class="day-name">Wednesday</div><div class="day-type">Full Body B — Pull Focus</div></div>
+          <span class="day-tag tag-full">FULL</span>
+        </div>
+        <div class="ex-list">
+          <div class="ex-row"><div><div class="ex-name">Reverse Lunge</div><div class="ex-target">Quads · Glutes · Balance</div></div><div class="ex-sets"><div class="sets">3 × 10/leg</div><div class="rest">Rest 60s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Stiff-Leg Deadlift</div><div class="ex-target">Hamstrings · Glutes</div></div><div class="ex-sets"><div class="sets">3 × 12</div><div class="rest">Rest 75s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Bent-Over Row</div><div class="ex-target">Lats · Mid Back · Biceps</div></div><div class="ex-sets"><div class="sets">3 × 10</div><div class="rest">Rest 60s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Dumbbell Bicep Curl</div><div class="ex-target">Biceps · Forearms</div></div><div class="ex-sets"><div class="sets">3 × 12</div><div class="rest">Rest 45s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Lateral Raise</div><div class="ex-target">Side Deltoids (shoulder width)</div></div><div class="ex-sets"><div class="sets">3 × 15</div><div class="rest">Rest 45s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Dead Bug</div><div class="ex-target">Core Stability · Lower Back Safe</div></div><div class="ex-sets"><div class="sets">3 × 8/side</div><div class="rest">Rest 30s</div></div></div>
+        </div>
+        <div class="day-footer"><div class="df-item"><span class="df-icon">⏱️</span><span class="df-val">45 min</span></div><div class="df-item"><span class="df-icon">🔥</span><span class="df-val">~290 kcal</span></div></div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div class="dh-left"><div class="day-name">Thursday</div><div class="day-type">Active Recovery / Mobility</div></div>
+          <span class="day-tag tag-rest">REST</span>
+        </div>
+        <div class="ex-list">
+          <div class="ex-row"><div><div class="ex-name">Yoga / Mobility Flow</div><div class="ex-target">Hip Flexors · Spine · Shoulders</div></div><div class="ex-sets"><div class="sets">20–30 min</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Foam Roll (or tennis ball)</div><div class="ex-target">IT Band · Quads · Upper Back</div></div><div class="ex-sets"><div class="sets">10 min</div></div></div>
+        </div>
+        <div class="day-footer"><div class="df-item"><span class="df-icon">😴</span><span class="df-val">Focus on sleep tonight — 8 hours minimum</span></div></div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div class="dh-left"><div class="day-name">Friday</div><div class="day-type">Full Body C — Leg Focus + Arms</div></div>
+          <span class="day-tag tag-full">FULL</span>
+        </div>
+        <div class="ex-list">
+          <div class="ex-row"><div><div class="ex-name">Sumo Squat</div><div class="ex-target">Inner Thighs · Glutes · Quads</div></div><div class="ex-sets"><div class="sets">3 × 12</div><div class="rest">Rest 60s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Single-Leg Romanian DL</div><div class="ex-target">Hamstrings · Glutes · Balance</div></div><div class="ex-sets"><div class="sets">3 × 8/leg</div><div class="rest">Rest 75s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Dumbbell Floor Chest Fly</div><div class="ex-target">Chest · Shoulder Stretch</div></div><div class="ex-sets"><div class="sets">3 × 12</div><div class="rest">Rest 60s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Hammer Curl</div><div class="ex-target">Brachialis · Brachioradialis · Bicep</div></div><div class="ex-sets"><div class="sets">3 × 12</div><div class="rest">Rest 45s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Tricep Kickback</div><div class="ex-target">Triceps Short Head · Definition</div></div><div class="ex-sets"><div class="sets">3 × 15</div><div class="rest">Rest 45s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Glute Bridge</div><div class="ex-target">Glutes · Hamstrings · Core</div></div><div class="ex-sets"><div class="sets">3 × 20</div><div class="rest">Rest 45s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Bicycle Crunch</div><div class="ex-target">Abs · Obliques · Fat Burn</div></div><div class="ex-sets"><div class="sets">3 × 20</div><div class="rest">Rest 30s</div></div></div>
+        </div>
+        <div class="day-footer"><div class="df-item"><span class="df-icon">⏱️</span><span class="df-val">50 min</span></div><div class="df-item"><span class="df-icon">🔥</span><span class="df-val">~320 kcal</span></div></div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div class="dh-left"><div class="day-name">Sat–Sun</div><div class="day-type">Full Rest + Meal Prep</div></div>
+          <span class="day-tag tag-rest">OFF</span>
+        </div>
+        <div class="ex-list">
+          <div class="ex-row"><div><div class="ex-name">Complete Rest</div><div class="ex-target">Muscle repair happens here — not in the gym</div></div><div class="ex-sets"><div class="sets">Both days</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Light Walk (optional)</div><div class="ex-target">30 min · NEAT · Boosts fat burning</div></div><div class="ex-sets"><div class="sets">20–30 min</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Meal Prep</div><div class="ex-target">Cook dal, boil eggs, prep veggies for the week</div></div><div class="ex-sets"><div class="sets">Sunday</div></div></div>
+        </div>
+        <div class="day-footer"><div class="df-item"><span class="df-icon">😴</span><span class="df-val">Sleep 8–9 hours · Crucial for growth</span></div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── PHASE 2 ── -->
+  <div id="p2" class="tab-pane reveal">
+    <div class="callout callout-fire" style="margin-bottom:24px">
+      <div class="ico">🔥</div>
+      <div><strong>Phase 2 Goal: Maximum Hypertrophy — Build Muscle Fast</strong>Switch to Push/Pull/Legs split, 5 days per week. High volume, focused arm and leg training. Slight calorie surplus (+100–150 kcal) with very high protein. This is where real size is built.</div>
+    </div>
+    <div class="week-grid">
+
+      <div class="day-card">
+        <div class="day-header">
+          <div class="dh-left"><div class="day-name">Monday</div><div class="day-type">PUSH — Chest · Shoulders · Triceps</div></div>
+          <span class="day-tag tag-push">PUSH</span>
+        </div>
+        <div class="ex-list">
+          <div class="ex-row"><div><div class="ex-name">Dumbbell Floor Press</div><div class="ex-target">Chest · Triceps · Front Delts</div></div><div class="ex-sets"><div class="sets">4 × 10</div><div class="rest">Rest 75s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Incline Push-Up (feet on chair)</div><div class="ex-target">Upper Chest · Clavicular Head</div></div><div class="ex-sets"><div class="sets">3 × 15</div><div class="rest">Rest 60s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Arnold Press</div><div class="ex-target">All Three Delt Heads · Rotators</div></div><div class="ex-sets"><div class="sets">4 × 10</div><div class="rest">Rest 75s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Lateral Raise</div><div class="ex-target">Side Delts — Shoulder Width</div></div><div class="ex-sets"><div class="sets">4 × 15</div><div class="rest">Rest 45s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Overhead Tricep Extension</div><div class="ex-target">Triceps Long Head (biggest part)</div></div><div class="ex-sets"><div class="sets">4 × 12</div><div class="rest">Rest 60s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Diamond Push-Up</div><div class="ex-target">Triceps · Inner Chest</div></div><div class="ex-sets"><div class="sets">3 × AMRAP</div><div class="rest">Rest 60s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Chair Tricep Dip</div><div class="ex-target">All Three Tricep Heads</div></div><div class="ex-sets"><div class="sets">3 × 12</div><div class="rest">Rest 60s</div></div></div>
+        </div>
+        <div class="day-footer"><div class="df-item"><span class="df-icon">⏱️</span><span class="df-val">55 min</span></div><div class="df-item"><span class="df-icon">🔥</span><span class="df-val">~380 kcal</span></div></div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div class="dh-left"><div class="day-name">Tuesday</div><div class="day-type">PULL — Back · Biceps · Rear Delts</div></div>
+          <span class="day-tag tag-pull">PULL</span>
+        </div>
+        <div class="ex-list">
+          <div class="ex-row"><div><div class="ex-name">Bent-Over Row</div><div class="ex-target">Lats · Rhomboids · Biceps</div></div><div class="ex-sets"><div class="sets">4 × 10</div><div class="rest">Rest 75s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Single-Arm Dumbbell Row</div><div class="ex-target">Lat · Serratus · Rear Delt</div></div><div class="ex-sets"><div class="sets">4 × 10/side</div><div class="rest">Rest 75s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Supinated Bicep Curl</div><div class="ex-target">Bicep Peak · Long & Short Head</div></div><div class="ex-sets"><div class="sets">4 × 12</div><div class="rest">Rest 60s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Hammer Curl</div><div class="ex-target">Brachialis · Brachioradialis · Forearm</div></div><div class="ex-sets"><div class="sets">3 × 12</div><div class="rest">Rest 45s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Reverse Curl</div><div class="ex-target">Forearm Extensors · Grip Strength</div></div><div class="ex-sets"><div class="sets">3 × 12</div><div class="rest">Rest 45s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Rear Delt Fly</div><div class="ex-target">Rear Delts · Upper Back Posture</div></div><div class="ex-sets"><div class="sets">4 × 15</div><div class="rest">Rest 45s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Dumbbell Shrug</div><div class="ex-target">Trapezius · Neck Base</div></div><div class="ex-sets"><div class="sets">3 × 15</div><div class="rest">Rest 30s</div></div></div>
+        </div>
+        <div class="day-footer"><div class="df-item"><span class="df-icon">⏱️</span><span class="df-val">55 min</span></div><div class="df-item"><span class="df-icon">🔥</span><span class="df-val">~360 kcal</span></div></div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div class="dh-left"><div class="day-name">Wednesday</div><div class="day-type">LEGS — Quads · Hamstrings · Glutes · Calves</div></div>
+          <span class="day-tag tag-legs">LEGS</span>
+        </div>
+        <div class="ex-list">
+          <div class="ex-row"><div><div class="ex-name">Goblet Squat</div><div class="ex-target">Quads · Glutes · Core</div></div><div class="ex-sets"><div class="sets">4 × 12</div><div class="rest">Rest 75s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Romanian Deadlift</div><div class="ex-target">Hamstrings · Glutes · Erectors</div></div><div class="ex-sets"><div class="sets">4 × 10</div><div class="rest">Rest 90s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Walking Lunge</div><div class="ex-target">Quads · Glutes · Balance</div></div><div class="ex-sets"><div class="sets">3 × 12/leg</div><div class="rest">Rest 75s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Step-Up (sturdy chair)</div><div class="ex-target">Glutes · Quads · Knee stability</div></div><div class="ex-sets"><div class="sets">3 × 10/leg</div><div class="rest">Rest 60s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Weighted Glute Bridge</div><div class="ex-target">Glutes · Hamstrings · Lower Back</div></div><div class="ex-sets"><div class="sets">3 × 15</div><div class="rest">Rest 45s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Single-Leg Calf Raise</div><div class="ex-target">Gastrocnemius · Soleus</div></div><div class="ex-sets"><div class="sets">3 × 20/leg</div><div class="rest">Rest 30s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Squat to Calf Raise</div><div class="ex-target">Legs Finisher · Full Lower Body Burn</div></div><div class="ex-sets"><div class="sets">2 × 15</div><div class="rest">Rest 45s</div></div></div>
+        </div>
+        <div class="day-footer"><div class="df-item"><span class="df-icon">⏱️</span><span class="df-val">60 min</span></div><div class="df-item"><span class="df-icon">🔥</span><span class="df-val">~420 kcal</span></div></div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div class="dh-left"><div class="day-name">Thursday</div><div class="day-type">Active Rest + Core + Cardio</div></div>
+          <span class="day-tag tag-core">CORE</span>
+        </div>
+        <div class="ex-list">
+          <div class="ex-row"><div><div class="ex-name">Brisk Walk / Jog</div><div class="ex-target">Fat burning · EPOC · Cardio</div></div><div class="ex-sets"><div class="sets">25–30 min</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Plank + Hip Dip</div><div class="ex-target">Core · Obliques</div></div><div class="ex-sets"><div class="sets">3 × 15 dips</div><div class="rest">Rest 30s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Leg Raise</div><div class="ex-target">Lower Abs · Hip Flexors</div></div><div class="ex-sets"><div class="sets">3 × 15</div><div class="rest">Rest 30s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Mountain Climbers</div><div class="ex-target">Cardio + Core + Shoulder Stability</div></div><div class="ex-sets"><div class="sets">3 × 30s</div><div class="rest">Rest 30s</div></div></div>
+        </div>
+        <div class="day-footer"><div class="df-item"><span class="df-icon">⏱️</span><span class="df-val">40 min</span></div><div class="df-item"><span class="df-icon">🔥</span><span class="df-val">~280 kcal</span></div></div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div class="dh-left"><div class="day-name">Friday</div><div class="day-type">PUSH — Volume & Isolation</div></div>
+          <span class="day-tag tag-push">PUSH</span>
+        </div>
+        <div class="ex-list">
+          <div class="ex-row"><div><div class="ex-name">Push-Up (wide + narrow alternating)</div><div class="ex-target">Chest + Triceps Full</div></div><div class="ex-sets"><div class="sets">4 × AMRAP</div><div class="rest">Rest 60s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">DB Press Neutral Grip</div><div class="ex-target">Chest (Safe Shoulder Position)</div></div><div class="ex-sets"><div class="sets">4 × 10</div><div class="rest">Rest 75s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Front Raise</div><div class="ex-target">Anterior Deltoid</div></div><div class="ex-sets"><div class="sets">3 × 12</div><div class="rest">Rest 45s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Lateral Raise (slow eccentric)</div><div class="ex-target">Side Delts — 3s down</div></div><div class="ex-sets"><div class="sets">3 × 15</div><div class="rest">Rest 45s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Tricep Kickback (slow)</div><div class="ex-target">Triceps — Full Contraction</div></div><div class="ex-sets"><div class="sets">3 × 15</div><div class="rest">Rest 45s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Pike Push-Up</div><div class="ex-target">Shoulders · Triceps · Core</div></div><div class="ex-sets"><div class="sets">3 × 10</div><div class="rest">Rest 60s</div></div></div>
+        </div>
+        <div class="day-footer"><div class="df-item"><span class="df-icon">⏱️</span><span class="df-val">50 min</span></div><div class="df-item"><span class="df-icon">🔥</span><span class="df-val">~350 kcal</span></div></div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div class="dh-left"><div class="day-name">Saturday</div><div class="day-type">PULL + Core + Arm Finisher</div></div>
+          <span class="day-tag tag-pull">PULL</span>
+        </div>
+        <div class="ex-list">
+          <div class="ex-row"><div><div class="ex-name">Pendlay Row</div><div class="ex-target">Back Power · Explosive Pull</div></div><div class="ex-sets"><div class="sets">4 × 8</div><div class="rest">Rest 90s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Concentration Curl</div><div class="ex-target">Bicep Peak · Maximum Isolation</div></div><div class="ex-sets"><div class="sets">4 × 10/arm</div><div class="rest">Rest 45s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Incline Curl (chair angled back)</div><div class="ex-target">Long Head Bicep · Stretch + Peak</div></div><div class="ex-sets"><div class="sets">3 × 10/arm</div><div class="rest">Rest 45s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Wrist Curl + Reverse Wrist Curl</div><div class="ex-target">Forearms · Grip Strength</div></div><div class="ex-sets"><div class="sets">3 × 15 each</div><div class="rest">Rest 30s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Bicycle Crunch</div><div class="ex-target">Abs · Obliques · Core</div></div><div class="ex-sets"><div class="sets">4 × 20</div><div class="rest">Rest 30s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Plank (progress to 60s)</div><div class="ex-target">Full Core Stability</div></div><div class="ex-sets"><div class="sets">3 × max</div><div class="rest">Rest 30s</div></div></div>
+        </div>
+        <div class="day-footer"><div class="df-item"><span class="df-icon">⏱️</span><span class="df-val">55 min</span></div><div class="df-item"><span class="df-icon">🔥</span><span class="df-val">~360 kcal</span></div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── PHASE 3 ── -->
+  <div id="p3" class="tab-pane reveal">
+    <div class="callout callout-sky" style="margin-bottom:24px">
+      <div class="ico">🏆</div>
+      <div><strong>Phase 3 Goal: Strength, Definition & Peak Physique</strong>Advanced techniques: supersets, tempo manipulation, paused reps. High intensity. Fat loss dialing in. Expect visible muscle definition, strong arms, thick legs, and a lean midsection.</div>
+    </div>
+    <div class="week-grid">
+
+      <div class="day-card">
+        <div class="day-header">
+          <div class="dh-left"><div class="day-name">Mon / Thu</div><div class="day-type">PUSH — Advanced Supersets</div></div>
+          <span class="day-tag tag-push">PUSH+</span>
+        </div>
+        <div class="ex-list">
+          <div class="ex-row"><div><div class="ex-name">Tempo Floor Press (3-0-1-1)</div><div class="ex-target">Chest TUT · Maximum Fiber Recruitment</div></div><div class="ex-sets"><div class="sets">4 × 8</div><div class="rest">Rest 90s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Paused Shoulder Press (1s pause at bottom)</div><div class="ex-target">Shoulder Strength · Stability</div></div><div class="ex-sets"><div class="sets">4 × 8</div><div class="rest">Rest 90s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">🔗 SUPERSET: Lateral + Front Raise</div><div class="ex-target">All Delt Heads · No Rest Between</div></div><div class="ex-sets"><div class="sets">3 × 12+12</div><div class="rest">Rest 75s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">🔗 SUPERSET: Overhead Ext + Kickback</div><div class="ex-target">Full Tricep — Long + Short Head</div></div><div class="ex-sets"><div class="sets">3 × 12+12</div><div class="rest">Rest 75s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Pike Push-Up (weighted vest optional)</div><div class="ex-target">Overhead Strength · Shoulder Cap</div></div><div class="ex-sets"><div class="sets">3 × 12</div><div class="rest">Rest 60s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Dumbbell Pullover</div><div class="ex-target">Chest + Lat Stretch + Serratus</div></div><div class="ex-sets"><div class="sets">3 × 12</div><div class="rest">Rest 60s</div></div></div>
+        </div>
+        <div class="day-footer"><div class="df-item"><span class="df-icon">⏱️</span><span class="df-val">65 min</span></div><div class="df-item"><span class="df-icon">🔥</span><span class="df-val">~430 kcal</span></div></div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div class="dh-left"><div class="day-name">Tue / Fri</div><div class="day-type">PULL — Advanced Bicep Specialization</div></div>
+          <span class="day-tag tag-pull">PULL+</span>
+        </div>
+        <div class="ex-list">
+          <div class="ex-row"><div><div class="ex-name">Explosive Pendlay Row</div><div class="ex-target">Back Power · Neural Strength</div></div><div class="ex-sets"><div class="sets">4 × 6</div><div class="rest">Rest 90s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">🔗 SUPERSET: Curl + Hammer Curl</div><div class="ex-target">Full Bicep Depth + Brachialis</div></div><div class="ex-sets"><div class="sets">3 × 10+10</div><div class="rest">Rest 75s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Slow Incline Curl (3s up, 3s down)</div><div class="ex-target">Long Head Bicep Stretch + Peak</div></div><div class="ex-sets"><div class="sets">3 × 8/arm</div><div class="rest">Rest 60s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Rear Delt Fly (pause at top)</div><div class="ex-target">Posterior Delts · Posture Fix</div></div><div class="ex-sets"><div class="sets">4 × 15</div><div class="rest">Rest 45s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">🔗 SUPERSET: Reverse Curl + Wrist Curl</div><div class="ex-target">Forearms Front + Back</div></div><div class="ex-sets"><div class="sets">3 × 15+15</div><div class="rest">Rest 45s</div></div></div>
+        </div>
+        <div class="day-footer"><div class="df-item"><span class="df-icon">⏱️</span><span class="df-val">60 min</span></div><div class="df-item"><span class="df-icon">🔥</span><span class="df-val">~390 kcal</span></div></div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header">
+          <div class="dh-left"><div class="day-name">Wed / Sat</div><div class="day-type">LEGS — Advanced + Bulgarian Focus</div></div>
+          <span class="day-tag tag-legs">LEGS+</span>
+        </div>
+        <div class="ex-list">
+          <div class="ex-row"><div><div class="ex-name">Bulgarian Split Squat</div><div class="ex-target">Quads · Glutes · Single Leg Balance</div></div><div class="ex-sets"><div class="sets">4 × 8/leg</div><div class="rest">Rest 90s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Paused Romanian Deadlift (2s pause)</div><div class="ex-target">Hamstring TUT · Posterior Chain</div></div><div class="ex-sets"><div class="sets">4 × 8</div><div class="rest">Rest 90s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Pistol Squat Assist (holding wall)</div><div class="ex-target">Quad Strength · Knee Tracking</div></div><div class="ex-sets"><div class="sets">3 × 6/leg</div><div class="rest">Rest 90s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Nordic Hamstring Curl (on floor)</div><div class="ex-target">Hamstring Eccentric Strength</div></div><div class="ex-sets"><div class="sets">3 × 5</div><div class="rest">Rest 90s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Single-Leg Glute Bridge + Hold</div><div class="ex-target">Glutes · Hip Extension · Core</div></div><div class="ex-sets"><div class="sets">3 × 12/leg</div><div class="rest">Rest 60s</div></div></div>
+          <div class="ex-row"><div><div class="ex-name">Weighted Calf Raise (hold dumbbell)</div><div class="ex-target">Gastrocnemius · Soleus</div></div><div class="ex-sets"><div class="sets">4 × 20</div><div class="rest">Rest 30s</div></div></div>
+        </div>
+        <div class="day-footer"><div class="df-item"><span class="df-icon">⏱️</span><span class="df-val">70 min</span></div><div class="df-item"><span class="df-icon">🔥</span><span class="df-val">~460 kcal</span></div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- ═══════════════════════ FAT LOSS ═══════════════════════ -->
+<div class="wrap" id="fatloss">
+  <div class="sec-tag">Targeted Fat Loss</div>
+  <div class="sec-title">Burn Fat <em>Everywhere</em></div>
+  <p class="sec-sub">You can't spot-reduce fat — but you CAN target specific muscles to build them while burning fat from all areas through a calorie deficit and metabolic training.</p>
+
+  <div class="callout callout-fire reveal">
+    <div class="ico">🔥</div>
+    <div><strong>How Skinny-Fat Fat Loss Works</strong>Fat comes off your whole body proportionally. The key is: High protein (150g+/day) to preserve muscle. Calorie deficit of 200–300 kcal. Strength training to maintain and build muscle. High-rep finishers to boost metabolism. Sleep 8 hours — cortisol from poor sleep makes belly fat worse.</div>
+  </div>
+
+  <div class="fatloss-grid reveal">
+    <div class="fl-card">
+      <div class="fl-area"><div class="fl-area-ico">🫃</div><div><div class="fl-area-name">Belly / Stomach</div></div></div>
+      <div class="fl-desc">The hardest area for skinny-fat. High cortisol = belly fat. Sleep + calorie deficit + core training is the combination that works.</div>
+      <div class="fl-exercises">
+        <div class="fl-ex">Plank (hold 30–60s · 3 sets)</div>
+        <div class="fl-ex">Bicycle Crunch (3×20)</div>
+        <div class="fl-ex">Mountain Climbers (3×30s)</div>
+        <div class="fl-ex">Dead Bug (3×8/side)</div>
+        <div class="fl-ex">30-min brisk walk daily</div>
+      </div>
+    </div>
+    <div class="fl-card">
+      <div class="fl-area"><div class="fl-area-ico">🦵</div><div><div class="fl-area-name">Thighs / Legs</div></div></div>
+      <div class="fl-desc">Build quad and hamstring muscle while burning fat through high-rep leg work. Legs are your biggest muscle group — training them burns the most calories.</div>
+      <div class="fl-exercises">
+        <div class="fl-ex">Goblet Squat (4×15 high rep)</div>
+        <div class="fl-ex">Walking Lunges (3×20/leg)</div>
+        <div class="fl-ex">Step-Ups (3×15/leg)</div>
+        <div class="fl-ex">Squat to Calf Raise (3×20)</div>
+        <div class="fl-ex">Jump Squat (3×10 — cardio)</div>
+      </div>
+    </div>
+    <div class="fl-card">
+      <div class="fl-area"><div class="fl-area-ico">💪</div><div><div class="fl-area-name">Arms / Biceps / Triceps</div></div></div>
+      <div class="fl-desc">Arms look bigger fast when fat is lost AND muscle is built simultaneously. High-rep isolation work + compound movements maximize this effect.</div>
+      <div class="fl-exercises">
+        <div class="fl-ex">Bicep Curl 21s (7+7+7)</div>
+        <div class="fl-ex">Tricep Extension × 20 (light)</div>
+        <div class="fl-ex">Hammer Curl × 15</div>
+        <div class="fl-ex">Diamond Push-Ups AMRAP</div>
+        <div class="fl-ex">Reverse Curl × 15</div>
+      </div>
+    </div>
+    <div class="fl-card">
+      <div class="fl-area"><div class="fl-area-ico">🍑</div><div><div class="fl-area-name">Glutes / Lower Back</div></div></div>
+      <div class="fl-desc">Building glutes changes your entire body shape. Strong glutes also reduce lower back fat and improve posture significantly.</div>
+      <div class="fl-exercises">
+        <div class="fl-ex">Hip Thrust / Glute Bridge 4×20</div>
+        <div class="fl-ex">Single-Leg Bridge 3×15/leg</div>
+        <div class="fl-ex">Romanian Deadlift 4×12</div>
+        <div class="fl-ex">Donkey Kicks 3×20/leg</div>
+        <div class="fl-ex">Sumo Squat Pulse 3×20</div>
+      </div>
+    </div>
+    <div class="fl-card">
+      <div class="fl-area"><div class="fl-area-ico">🏔️</div><div><div class="fl-area-name">Chest / Man Boobs</div></div></div>
+      <div class="fl-desc">Chest fat in men comes from high estrogen and low testosterone. Build pec muscle and lose fat through a calorie deficit. Compound pressing works best.</div>
+      <div class="fl-exercises">
+        <div class="fl-ex">Floor Press 4×10 (heavy)</div>
+        <div class="fl-ex">Wide Push-Ups AMRAP</div>
+        <div class="fl-ex">Dumbbell Fly 3×15</div>
+        <div class="fl-ex">Incline Push-Up 3×15</div>
+        <div class="fl-ex">Dumbbell Pullover 3×12</div>
+      </div>
+    </div>
+    <div class="fl-card">
+      <div class="fl-area"><div class="fl-area-ico">🌊</div><div><div class="fl-area-name">Fat Loss HIIT Finisher</div></div></div>
+      <div class="fl-desc">Add this 8-min finisher after 2–3 workouts per week. Burns 150–200 extra kcal and boosts metabolism for 24–48 hours post-workout (EPOC effect).</div>
+      <div class="fl-exercises">
+        <div class="fl-ex">Jumping Jacks × 30s</div>
+        <div class="fl-ex">Mountain Climbers × 30s</div>
+        <div class="fl-ex">Jump Squat × 20s</div>
+        <div class="fl-ex">Burpee × 20s · Rest 20s</div>
+        <div class="fl-ex">Repeat 4 rounds total</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- ═══════════════════════ STRENGTH ═══════════════════════ -->
+<div class="wrap" id="strength">
+  <div class="sec-tag">Strength Development</div>
+  <div class="sec-title">Build Real <em>Strength</em></div>
+  <p class="sec-sub">Strength comes from progressive overload — doing more work over time. With fixed 10kg dumbbells, here's how to keep getting stronger every single week.</p>
+
+  <div class="strength-grid reveal">
+    <div class="str-card">
+      <div class="str-card-accent" style="background:var(--fire);"></div>
+      <div class="str-num" style="color:var(--fire)">01</div>
+      <div class="str-title">Add Reps Weekly</div>
+      <div class="str-desc">If you did 3×10 this week, try 3×11 next week. 3×12 the week after. When you hit 3×15, increase intensity through tempo or reduce rest.</div>
+      <div class="str-prog"><div class="str-fill" style="width:85%;background:var(--fire)"></div></div>
+      <div class="str-prog-label"><span>Effectiveness</span><span style="color:var(--fire);font-weight:700">Very High</span></div>
+    </div>
+    <div class="str-card">
+      <div class="str-card-accent" style="background:var(--gold);"></div>
+      <div class="str-num" style="color:var(--gold)">02</div>
+      <div class="str-title">Slow the Tempo</div>
+      <div class="str-desc">3 seconds down, 1 second up. A bicep curl at 3-1 tempo is MUCH harder than a fast rep. Increases time-under-tension = more muscle stimulus.</div>
+      <div class="str-prog"><div class="str-fill" style="width:90%;background:var(--gold)"></div></div>
+      <div class="str-prog-label"><span>Effectiveness</span><span style="color:var(--gold);font-weight:700">Excellent</span></div>
+    </div>
+    <div class="str-card">
+      <div class="str-card-accent" style="background:var(--sky);"></div>
+      <div class="str-num" style="color:var(--sky)">03</div>
+      <div class="str-title">Pause Reps</div>
+      <div class="str-desc">Pause 1–2 seconds at the hardest point. Paused squat at parallel, paused curl at 90°, paused press at chest. Eliminates momentum, maximizes tension.</div>
+      <div class="str-prog"><div class="str-fill" style="width:88%;background:var(--sky)"></div></div>
+      <div class="str-prog-label"><span>Effectiveness</span><span style="color:var(--sky);font-weight:700">High</span></div>
+    </div>
+    <div class="str-card">
+      <div class="str-card-accent" style="background:var(--leaf);"></div>
+      <div class="str-num" style="color:var(--leaf)">04</div>
+      <div class="str-title">Reduce Rest Time</div>
+      <div class="str-desc">Decrease rest by 5–10 seconds every 2 weeks. Same weight, less rest = more work capacity. This builds muscular endurance and cardiovascular strength.</div>
+      <div class="str-prog"><div class="str-fill" style="width:75%;background:var(--leaf)"></div></div>
+      <div class="str-prog-label"><span>Effectiveness</span><span style="color:var(--leaf);font-weight:700">Moderate–High</span></div>
+    </div>
+    <div class="str-card">
+      <div class="str-card-accent" style="background:var(--plum);"></div>
+      <div class="str-num" style="color:var(--plum)">05</div>
+      <div class="str-title">Supersets</div>
+      <div class="str-desc">Pair two exercises back-to-back with no rest between (e.g., curl + hammer curl). Increases density — more work in less time. Huge metabolic benefit.</div>
+      <div class="str-prog"><div class="str-fill" style="width:85%;background:var(--plum)"></div></div>
+      <div class="str-prog-label"><span>Effectiveness</span><span style="color:var(--plum);font-weight:700">Very High</span></div>
+    </div>
+    <div class="str-card">
+      <div class="str-card-accent" style="background:var(--fire);"></div>
+      <div class="str-num" style="color:var(--fire)">06</div>
+      <div class="str-title">Harder Progressions</div>
+      <div class="str-desc">Move from goblet squat → split squat → pistol squat assist. Push-up → diamond → pike push-up. Always a harder version of each exercise to progress to.</div>
+      <div class="str-prog"><div class="str-fill" style="width:95%;background:var(--fire)"></div></div>
+      <div class="str-prog-label"><span>Effectiveness</span><span style="color:var(--fire);font-weight:700">Highest</span></div>
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- ═══════════════════════ PHASES ═══════════════════════ -->
+<div class="wrap" id="phases">
+  <div class="sec-tag">12-Month Road Map</div>
+  <div class="sec-title">Training <em>Phases</em></div>
+  <p class="sec-sub">Three distinct phases, each building on the last. Follow the sequence exactly for best results.</p>
+
+  <div class="timeline reveal">
+    <div class="tl-item">
+      <div class="tl-dot">1</div>
+      <div class="tl-box">
+        <div class="tl-label">Weeks 1–12 · 3 Months</div>
+        <div class="tl-title">Foundation & Recomposition</div>
+        <div class="tl-desc">Learn movement patterns. Activate dormant muscles. Build the mind-muscle connection. Lose 2–3kg of fat while adding 1–2kg of lean muscle. Full-body workouts 3×/week. Calorie deficit of 200–300 kcal/day. High protein (1.8g/kg). Expect clothes to fit looser and arms/legs to feel harder by week 8.</div>
+        <div class="tl-chips">
+          <span class="tl-chip">3× / Week</span>
+          <span class="tl-chip">Full Body</span>
+          <span class="tl-chip blue">−200 kcal deficit</span>
+          <span class="tl-chip green">−2–3kg fat</span>
+          <span class="tl-chip green">+1–2kg muscle</span>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">2</div>
+      <div class="tl-box">
+        <div class="tl-label">Weeks 13–28 · 4 Months</div>
+        <div class="tl-title">Hypertrophy — Maximum Muscle Building</div>
+        <div class="tl-desc">Switch to Push/Pull/Legs, 5 days/week. High volume with isolation focus on arms, shoulders, and legs. Slight calorie surplus of +100–150 kcal. Protein stays at 150g+. This is your muscle-building phase. Biceps and triceps will visually grow. Legs will fill out. Chest and back will widen. Expect +3–4kg lean muscle in this phase.</div>
+        <div class="tl-chips">
+          <span class="tl-chip">5× / Week</span>
+          <span class="tl-chip">PPL Split</span>
+          <span class="tl-chip gold">+150 kcal surplus</span>
+          <span class="tl-chip green">+3–4kg muscle</span>
+          <span class="tl-chip">Arm Specialization</span>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">3</div>
+      <div class="tl-box">
+        <div class="tl-label">Weeks 29–48 · 5 Months</div>
+        <div class="tl-title">Strength, Definition & Peak Physique</div>
+        <div class="tl-desc">Advanced techniques: supersets, tempo, pause reps. Return to a slight deficit to reveal muscle definition. Body fat dropping to 12–15%. Your muscles are now big enough to show through. Arms will look noticeably bigger. Legs will be defined. Possible visible abs. Add HIIT finishers 2× weekly. Expect +2–3kg more muscle and −3–4% body fat.</div>
+        <div class="tl-chips">
+          <span class="tl-chip">Supersets</span>
+          <span class="tl-chip">Tempo Training</span>
+          <span class="tl-chip blue">−200 kcal deficit</span>
+          <span class="tl-chip green">Visible Definition</span>
+          <span class="tl-chip gold">HIIT Finishers</span>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">✓</div>
+      <div class="tl-box">
+        <div class="tl-label">After 48 Weeks</div>
+        <div class="tl-title">The Result — Complete Transformation</div>
+        <div class="tl-desc">You will have gone from skinny-fat to lean and muscular. Bigger arms, defined chest, wider shoulders, strong thick legs, flat stomach. A physique built entirely at home with two dumbbells. From here — maintain or push further. You've built the foundation for a lifetime of fitness.</div>
+        <div class="tl-chips">
+          <span class="tl-chip green">+6–8kg Lean Muscle</span>
+          <span class="tl-chip green">−5–7kg Body Fat</span>
+          <span class="tl-chip green">−3–5% Body Fat %</span>
+          <span class="tl-chip gold">+80% Strength Gain</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- ═══════════════════════ SEASONS ═══════════════════════ -->
+<div class="wrap" id="seasons">
+  <div class="sec-tag">Indian Climate Adaptation</div>
+  <div class="sec-title">Season <em>Strategy</em></div>
+  <p class="sec-sub">India's extreme heat and monsoon directly impact training performance, hydration, and nutrition. Adapt your plan to the season for optimal year-round results.</p>
+
+  <div class="season-grid reveal">
+
+    <div class="season-card">
+      <div class="season-header">
+        <div class="season-ico">☀️</div>
+        <div class="season-name">Summer</div>
+        <div class="season-months" style="color:var(--fire)">March – June · 35–45°C</div>
+        <div class="season-desc">Train early morning 5:30–7:30 AM or late evening 7–9 PM. Avoid peak heat completely. Reduce session intensity by 15%. Hydration is life — never skip water.</div>
+      </div>
+      <div class="season-body">
+        <div class="season-row"><span class="s-key">Best Training Time</span><span class="s-val" style="color:var(--fire)">5:30–7:00 AM</span></div>
+        <div class="season-row"><span class="s-key">Session Length</span><span class="s-val">40–50 min</span></div>
+        <div class="season-row"><span class="s-key">Daily Water</span><span class="s-val">4.5–5 L</span></div>
+        <div class="season-row"><span class="s-key">Calorie Strategy</span><span class="s-val">−100 kcal deficit</span></div>
+        <div class="season-row"><span class="s-key">Extra</span><span class="s-val">ORS / coconut water</span></div>
+        <div class="season-row"><span class="s-key">Phase Fit</span><span class="s-val">Phase 1 ideal</span></div>
+      </div>
+    </div>
+
+    <div class="season-card">
+      <div class="season-header">
+        <div class="season-ico">🌧️</div>
+        <div class="season-name">Monsoon</div>
+        <div class="season-months" style="color:var(--sky)">July – September · 28–35°C Humid</div>
+        <div class="season-desc">Perfect for home workouts — cool and comfortable. Maintain workout area dry. Peak muscle-building season — highest energy levels of the year. Leverage it.</div>
+      </div>
+      <div class="season-body">
+        <div class="season-row"><span class="s-key">Best Training Time</span><span class="s-val" style="color:var(--sky)">Any time</span></div>
+        <div class="season-row"><span class="s-key">Session Length</span><span class="s-val">55–65 min</span></div>
+        <div class="season-row"><span class="s-key">Daily Water</span><span class="s-val">3–3.5 L</span></div>
+        <div class="season-row"><span class="s-key">Calorie Strategy</span><span class="s-val">Maintenance / +100</span></div>
+        <div class="season-row"><span class="s-key">Extra</span><span class="s-val">Avoid raw street food</span></div>
+        <div class="season-row"><span class="s-key">Phase Fit</span><span class="s-val">Phase 2 peak</span></div>
+      </div>
+    </div>
+
+    <div class="season-card">
+      <div class="season-header">
+        <div class="season-ico">❄️</div>
+        <div class="season-name">Winter</div>
+        <div class="season-months" style="color:var(--plum)">November – February · 10–22°C</div>
+        <div class="season-desc">Best season for strength gains. Cool temp = better performance, less fatigue, faster recovery. Go hard. More volume, heavier progressions. Eat slightly more.</div>
+      </div>
+      <div class="season-body">
+        <div class="season-row"><span class="s-key">Best Training Time</span><span class="s-val" style="color:var(--plum)">7–8 AM or 6 PM</span></div>
+        <div class="season-row"><span class="s-key">Session Length</span><span class="s-val">65–75 min</span></div>
+        <div class="season-row"><span class="s-key">Daily Water</span><span class="s-val">2.5–3 L</span></div>
+        <div class="season-row"><span class="s-key">Calorie Strategy</span><span class="s-val">+150–200 surplus</span></div>
+        <div class="season-row"><span class="s-key">Extra</span><span class="s-val">10-min warm-up essential</span></div>
+        <div class="season-row"><span class="s-key">Phase Fit</span><span class="s-val">Phase 3 strength peak</span></div>
+      </div>
+    </div>
+
+    <div class="season-card">
+      <div class="season-header">
+        <div class="season-ico">🌸</div>
+        <div class="season-name">Transition</div>
+        <div class="season-months" style="color:var(--leaf)">October & Feb–Mar · 22–30°C</div>
+        <div class="season-desc">Mild and comfortable. Great for HIIT finishers post-lift. Use this transition season to lean out — begin calorie deficit to prepare a sharp summer physique.</div>
+      </div>
+      <div class="season-body">
+        <div class="season-row"><span class="s-key">Best Training Time</span><span class="s-val" style="color:var(--leaf)">Any time</span></div>
+        <div class="season-row"><span class="s-key">Session Length</span><span class="s-val">55 min</span></div>
+        <div class="season-row"><span class="s-key">Daily Water</span><span class="s-val">3–3.5 L</span></div>
+        <div class="season-row"><span class="s-key">Calorie Strategy</span><span class="s-val">−150–200 deficit</span></div>
+        <div class="season-row"><span class="s-key">Extra</span><span class="s-val">HIIT 2× / week</span></div>
+        <div class="season-row"><span class="s-key">Phase Fit</span><span class="s-val">Lean-out period</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- ═══════════════════════ MEALS ═══════════════════════ -->
+<div class="wrap" id="meals">
+  <div class="sec-tag">Indian Budget Nutrition</div>
+  <div class="sec-title">Complete <em>Meal Plan</em></div>
+  <p class="sec-sub">Whole Indian foods. High protein. Affordable. Designed around eggs, dal, paneer, sattu, and milk — the four pillars of budget Indian fitness nutrition.</p>
+
+  <div class="macro-visual reveal">
+    <div style="font-weight:700;font-size:16px;margin-bottom:4px">Daily Macro Target</div>
+    <div style="font-size:13px;color:var(--muted)">~2000–2100 kcal · Perfect for skinny-fat body recomposition at ~65–75kg bodyweight</div>
+    <div class="macro-bar">
+      <div class="mb-p" style="width:30%"></div>
+      <div class="mb-c" style="width:44%"></div>
+      <div class="mb-f" style="width:26%"></div>
+    </div>
+    <div class="macro-legend">
+      <div class="ml-item"><div class="ml-dot" style="background:var(--fire)"></div><strong style="color:var(--fire)">150g Protein</strong> — 30% · Builds muscle</div>
+      <div class="ml-item"><div class="ml-dot" style="background:var(--gold)"></div><strong style="color:var(--gold)">220g Carbs</strong> — 44% · Energy & recovery</div>
+      <div class="ml-item"><div class="ml-dot" style="background:var(--sky)"></div><strong style="color:var(--sky)">55g Fat</strong> — 26% · Hormones & absorption</div>
+    </div>
+  </div>
+
+  <div class="meal-grid reveal">
+
+    <div class="meal-card">
+      <div class="meal-header">
+        <div class="meal-time-label" style="color:var(--muted)">⏰ 06:30 · Wake Up</div>
+        <div class="meal-kcal">0 <span>kcal</span></div>
+      </div>
+      <div class="meal-items">
+        <div class="mi-row"><div class="mi-ico">💧</div><div><div class="mi-name">Warm Water + Half Lemon</div><div class="mi-detail">1 large glass · Kickstarts digestion · Hydrates after sleep</div></div></div>
+        <div class="mi-row"><div class="mi-ico">🌿</div><div><div class="mi-name">5 Soaked Almonds</div><div class="mi-detail">Overnight soaked · Remove skin · Brain + vitamin E</div></div></div>
+      </div>
+      <div class="meal-macros"><div class="mm p"><div class="mm-val">0g</div><div class="mm-lbl">Protein</div></div><div class="mm c"><div class="mm-val">2g</div><div class="mm-lbl">Carbs</div></div><div class="mm f"><div class="mm-val">3g</div><div class="mm-lbl">Fat</div></div></div>
+    </div>
+
+    <div class="meal-card">
+      <div class="meal-header">
+        <div class="meal-time-label" style="color:var(--fire)">🍳 07:30 · Pre-Workout Breakfast</div>
+        <div class="meal-kcal">380 <span>kcal</span></div>
+      </div>
+      <div class="meal-items">
+        <div class="mi-row"><div class="mi-ico">🥚</div><div><div class="mi-name">3 Whole Eggs + 1 Egg White</div><div class="mi-detail">Scrambled / boiled / bhurji · 22g protein · Best bioavailable protein</div></div></div>
+        <div class="mi-row"><div class="mi-ico">🫓</div><div><div class="mi-name">2 Whole Wheat Rotis (no ghee)</div><div class="mi-detail">Made at home · 30g carbs · Slow energy release</div></div></div>
+        <div class="mi-row"><div class="mi-ico">🍌</div><div><div class="mi-name">1 Ripe Banana</div><div class="mi-detail">Pre-workout carbs · Potassium · 25g fast carbs</div></div></div>
+      </div>
+      <div class="meal-macros"><div class="mm p"><div class="mm-val">25g</div><div class="mm-lbl">Protein</div></div><div class="mm c"><div class="mm-val">58g</div><div class="mm-lbl">Carbs</div></div><div class="mm f"><div class="mm-val">12g</div><div class="mm-lbl">Fat</div></div></div>
+    </div>
+
+    <div class="meal-card">
+      <div class="meal-header">
+        <div class="meal-time-label" style="color:var(--leaf)">🥤 09:15 · Post-Workout Shake</div>
+        <div class="meal-kcal">340 <span>kcal</span></div>
+      </div>
+      <div class="meal-items">
+        <div class="mi-row"><div class="mi-ico">🥛</div><div><div class="mi-name">Full-Fat Milk (250ml) + Sattu (2 tbsp)</div><div class="mi-detail">25g protein · Cheapest protein source in India · No powder needed</div></div></div>
+        <div class="mi-row"><div class="mi-ico">🍠</div><div><div class="mi-name">1 Medium Boiled Sweet Potato</div><div class="mi-detail">Post-workout carbs · Glycogen replenishment · Vitamins A+C</div></div></div>
+        <div class="mi-row"><div class="mi-ico">🍯</div><div><div class="mi-name">1 tsp Honey</div><div class="mi-detail">Fast carbs · Glycogen spike · Recovery accelerator</div></div></div>
+      </div>
+      <div class="meal-macros"><div class="mm p"><div class="mm-val">26g</div><div class="mm-lbl">Protein</div></div><div class="mm c"><div class="mm-val">50g</div><div class="mm-lbl">Carbs</div></div><div class="mm f"><div class="mm-val">9g</div><div class="mm-lbl">Fat</div></div></div>
+    </div>
+
+    <div class="meal-card">
+      <div class="meal-header">
+        <div class="meal-time-label" style="color:var(--gold)">🍛 13:00 · Lunch (Biggest Meal)</div>
+        <div class="meal-kcal">580 <span>kcal</span></div>
+      </div>
+      <div class="meal-items">
+        <div class="mi-row"><div class="mi-ico">🍚</div><div><div class="mi-name">1.5 cups Brown Rice or 3 Rotis</div><div class="mi-detail">Main carb source · 60g carbs · Fiber + B vitamins</div></div></div>
+        <div class="mi-row"><div class="mi-ico">🫘</div><div><div class="mi-name">1 cup Dal (moong / masoor / chana)</div><div class="mi-detail">15g protein · Fiber + iron · Rotate daily for variety</div></div></div>
+        <div class="mi-row"><div class="mi-ico">🧀</div><div><div class="mi-name">100g Paneer (or 120g Chicken)</div><div class="mi-detail">22–26g protein · Main muscle-building food</div></div></div>
+        <div class="mi-row"><div class="mi-ico">🥗</div><div><div class="mi-name">Raw Salad — Cucumber + Tomato + Onion</div><div class="mi-detail">Vitamins · Enzymes · Helps digestion · Zero calories</div></div></div>
+        <div class="mi-row"><div class="mi-ico">🫙</div><div><div class="mi-name">100g Curd / Dahi</div><div class="mi-detail">Probiotic · 5g casein protein · Improves gut health</div></div></div>
+      </div>
+      <div class="meal-macros"><div class="mm p"><div class="mm-val">43g</div><div class="mm-lbl">Protein</div></div><div class="mm c"><div class="mm-val">70g</div><div class="mm-lbl">Carbs</div></div><div class="mm f"><div class="mm-val">14g</div><div class="mm-lbl">Fat</div></div></div>
+    </div>
+
+    <div class="meal-card">
+      <div class="meal-header">
+        <div class="meal-time-label" style="color:var(--plum)">🥜 17:00 · Evening Snack</div>
+        <div class="meal-kcal">260 <span>kcal</span></div>
+      </div>
+      <div class="meal-items">
+        <div class="mi-row"><div class="mi-ico">🥜</div><div><div class="mi-name">Peanut Butter (2 tbsp) + 2 Whole Wheat Bread</div><div class="mi-detail">18g protein · Healthy fats · Keeps you full before dinner</div></div></div>
+        <div class="mi-row"><div class="mi-ico">🍎</div><div><div class="mi-name">1 Seasonal Fruit</div><div class="mi-detail">Apple / Guava / Pear · Fiber + vitamins · Hydration</div></div></div>
+      </div>
+      <div class="meal-macros"><div class="mm p"><div class="mm-val">18g</div><div class="mm-lbl">Protein</div></div><div class="mm c"><div class="mm-val">28g</div><div class="mm-lbl">Carbs</div></div><div class="mm f"><div class="mm-val">11g</div><div class="mm-lbl">Fat</div></div></div>
+    </div>
+
+    <div class="meal-card">
+      <div class="meal-header">
+        <div class="meal-time-label" style="color:var(--sky)">🌙 20:00 · Dinner</div>
+        <div class="meal-kcal">420 <span>kcal</span></div>
+      </div>
+      <div class="meal-items">
+        <div class="mi-row"><div class="mi-ico">🍛</div><div><div class="mi-name">Paneer Bhurji / Egg Curry / Dal Tadka</div><div class="mi-detail">100g paneer or 3 eggs · 22–28g protein · Light on spice at night</div></div></div>
+        <div class="mi-row"><div class="mi-ico">🫓</div><div><div class="mi-name">3 Thin Wheat Rotis (minimal ghee)</div><div class="mi-detail">Lower carbs at night than lunch · 42g carbs</div></div></div>
+        <div class="mi-row"><div class="mi-ico">🥬</div><div><div class="mi-name">Green Sabzi (spinach / beans / lauki)</div><div class="mi-detail">Micronutrients · Iron · Magnesium · Fiber · Zero guilt</div></div></div>
+      </div>
+      <div class="meal-macros"><div class="mm p"><div class="mm-val">32g</div><div class="mm-lbl">Protein</div></div><div class="mm c"><div class="mm-val">50g</div><div class="mm-lbl">Carbs</div></div><div class="mm f"><div class="mm-val">13g</div><div class="mm-lbl">Fat</div></div></div>
+    </div>
+
+    <div class="meal-card">
+      <div class="meal-header">
+        <div class="meal-time-label" style="color:var(--muted)">🌛 22:00 · Before Sleep</div>
+        <div class="meal-kcal">120 <span>kcal</span></div>
+      </div>
+      <div class="meal-items">
+        <div class="mi-row"><div class="mi-ico">🥛</div><div><div class="mi-name">Warm Haldi Milk (250ml full-fat)</div><div class="mi-detail">8g casein protein · Slow-digesting · Feeds muscles overnight</div></div></div>
+        <div class="mi-row"><div class="mi-ico">🌿</div><div><div class="mi-name">Ashwagandha (300mg, optional)</div><div class="mi-detail">Reduces cortisol · Boosts testosterone naturally · Better sleep quality</div></div></div>
+      </div>
+      <div class="meal-macros"><div class="mm p"><div class="mm-val">8g</div><div class="mm-lbl">Protein</div></div><div class="mm c"><div class="mm-val">12g</div><div class="mm-lbl">Carbs</div></div><div class="mm f"><div class="mm-val">4g</div><div class="mm-lbl">Fat</div></div></div>
+    </div>
+
+  </div>
+
+  <!-- Daily Total Banner -->
+  <div class="summary-banner reveal">
+    <div class="sb-text">
+      <h3>Daily Nutrition Total</h3>
+      <p>Complete Indian diet with whole foods only. No expensive protein powder needed. Eggs + sattu + milk + dal + paneer = 150g+ protein under ₹250/day.</p>
+    </div>
+    <div class="sb-stat"><div class="v">~2100</div><div class="l">Total Kcal</div></div>
+    <div class="sb-stat"><div class="v">152g</div><div class="l">Protein</div></div>
+    <div class="sb-stat"><div class="v">268g</div><div class="l">Carbs</div></div>
+    <div class="sb-stat"><div class="v">66g</div><div class="l">Fat</div></div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- ═══════════════════════ BUDGET ═══════════════════════ -->
+<div class="wrap" id="budget">
+  <div class="sec-tag">Ahmedabad Market Rates 2025</div>
+  <div class="sec-title">Monthly <em>Budget</em></div>
+  <p class="sec-sub">All prices based on local Ahmedabad / Gujarat kirana store and sabzi mandi rates. Buy in bulk to save 10–20% more.</p>
+
+  <div class="callout callout-leaf reveal">
+    <div class="ico">💡</div>
+    <div><strong>Budget Secret:</strong> Sattu powder (chana sattu) is India's best kept fitness secret — 25g protein per serving for ₹4. Cheaper than any protein powder. Eggs from local farms cost ₹6–7 each. Local paneer ₹280–320/kg. Buy dal in 5kg bags for 15% savings. You do NOT need protein powder.</div>
+  </div>
+
+  <div class="budget-wrap reveal">
+    <table class="budget-table">
+      <thead><tr><th>Food Item</th><th>Quantity/Month</th><th>Why It's Here</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Eggs</strong><span class="cat-badge cat-p">Protein</span></td><td>90 eggs (3/day)</td><td>Best protein per rupee · Versatile · Complete amino acids</td><td class="price">₹ 630</td></tr>
+        <tr><td><strong>Full-Fat Milk</strong><span class="cat-badge cat-p">Protein</span></td><td>15 litres</td><td>Protein + calcium + casein for overnight recovery</td><td class="price">₹ 900</td></tr>
+        <tr><td><strong>Paneer (local)</strong><span class="cat-badge cat-p">Protein</span></td><td>1.5 kg</td><td>Vegetarian protein king · 18g per 100g · Dinner staple</td><td class="price">₹ 480</td></tr>
+        <tr><td><strong>Chicken (if non-veg)</strong><span class="cat-badge cat-p">Protein</span></td><td>2 kg</td><td>Lean protein · 25g per 100g · Low cost per gram</td><td class="price">₹ 440</td></tr>
+        <tr><td><strong>Sattu Powder</strong><span class="cat-badge cat-p">Protein</span></td><td>500g</td><td>Cheapest protein in India · Post-workout shake base</td><td class="price">₹ 100</td></tr>
+        <tr><td><strong>Dal (moong/masoor/chana mix)</strong><span class="cat-badge cat-p">Protein</span></td><td>2 kg</td><td>Protein + fiber + iron · Cheap staple · Rotate daily</td><td class="price">₹ 220</td></tr>
+        <tr><td><strong>Whole Wheat Atta</strong><span class="cat-badge cat-c">Carbs</span></td><td>5 kg</td><td>Rotis for every meal · Slow carbs · B vitamins</td><td class="price">₹ 200</td></tr>
+        <tr><td><strong>Brown Rice / Regular Rice</strong><span class="cat-badge cat-c">Carbs</span></td><td>3 kg</td><td>Lunch carb base · Easy to digest post-workout</td><td class="price">₹ 160</td></tr>
+        <tr><td><strong>Bananas</strong><span class="cat-badge cat-c">Carbs</span></td><td>30 pcs (1/day)</td><td>Pre-workout energy · Potassium · Cheap and ready</td><td class="price">₹ 150</td></tr>
+        <tr><td><strong>Sweet Potato</strong><span class="cat-badge cat-c">Carbs</span></td><td>2 kg</td><td>Best post-workout carb · Vitamins A+C · Fiber</td><td class="price">₹ 100</td></tr>
+        <tr><td><strong>Whole Wheat Bread</strong><span class="cat-badge cat-c">Carbs</span></td><td>2 loaves</td><td>Evening snack with peanut butter · Convenient</td><td class="price">₹ 120</td></tr>
+        <tr><td><strong>Peanut Butter (local brand)</strong><span class="cat-badge cat-f">Fat</span></td><td>500g jar</td><td>Protein + healthy fat + snack · No added sugar version</td><td class="price">₹ 200</td></tr>
+        <tr><td><strong>Groundnut / Mustard Oil</strong><span class="cat-badge cat-f">Fat</span></td><td>1 litre</td><td>Cooking fat · Indian kitchen essential</td><td class="price">₹ 180</td></tr>
+        <tr><td><strong>Seasonal Vegetables</strong><span class="cat-badge" style="background:var(--leaf-light);color:var(--leaf)">Micros</span></td><td>4 kg mixed</td><td>Spinach · Beans · Lauki · Bhindi · Micronutrients + fiber</td><td class="price">₹ 280</td></tr>
+        <tr><td><strong>Seasonal Fruits</strong><span class="cat-badge" style="background:var(--leaf-light);color:var(--leaf)">Micros</span></td><td>3 kg mixed</td><td>Apple · Guava · Papaya · Vitamins + natural sugar</td><td class="price">₹ 300</td></tr>
+        <tr><td><strong>Curd / Dahi</strong><span class="cat-badge cat-p">Protein</span></td><td>2 kg</td><td>Probiotic · Gut health · Casein protein with meals</td><td class="price">₹ 160</td></tr>
+        <tr><td><strong>Almonds (soaked daily)</strong><span class="cat-badge cat-f">Fat</span></td><td>200g</td><td>Brain health · Vitamin E · Morning ritual</td><td class="price">₹ 200</td></tr>
+        <tr><td><strong>Honey, Haldi, Spices</strong><span class="cat-badge" style="background:var(--leaf-light);color:var(--leaf)">Micros</span></td><td>Misc</td><td>Anti-inflammatory · Flavoring · Wellness</td><td class="price">₹ 200</td></tr>
+        <tr class="total-row"><td colspan="3"><strong>🧾 Total Monthly Grocery Budget</strong></td><td class="price">₹ 5,020</td></tr>
+        <tr><td colspan="3" style="font-size:12px;color:var(--muted)">Per day cost</td><td class="price" style="color:var(--leaf)">~₹ 167 / day</td></tr>
+        <tr><td colspan="3" style="font-size:12px;color:var(--muted)">Mid-level upgrade (add: protein powder / nuts / extras)</td><td class="price" style="color:var(--leaf)">₹ 6,500–8,000 / mo</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- ═══════════════════════ TIPS ═══════════════════════ -->
+<div class="wrap" id="tips">
+  <div class="sec-tag">Recovery, Lifestyle & Mindset</div>
+  <div class="sec-title">Critical <em>Success Tips</em></div>
+  <p class="sec-sub">The workout is only 20% of the result. Recovery, nutrition, sleep, and consistency deliver the other 80%. Never compromise on these.</p>
+
+  <div class="tips-grid reveal">
+    <div class="tip-card"><div class="tip-ico">😴</div><div><div class="tip-title">Sleep 8 Hours — Non-Negotiable</div><div class="tip-text">80% of muscle growth hormone is released during deep sleep. Poor sleep raises cortisol — the belly fat hormone. Lights out by 10:30 PM, wake by 6:30 AM.</div></div></div>
+    <div class="tip-card"><div class="tip-ico">📸</div><div><div class="tip-title">Track With Photos, Not Weight</div><div class="tip-text">Take a front, side, and back photo every Sunday morning. Body recomposition doesn't always show on the scale — but photos reveal everything. Trust the photos.</div></div></div>
+    <div class="tip-card"><div class="tip-ico">🧠</div><div><div class="tip-title">Mind-Muscle Connection</div><div class="tip-text">Feel the muscle you're working. During curls, squeeze your bicep hard at the top. Slow down. This increases muscle activation by up to 30% compared to just moving the weight.</div></div></div>
+    <div class="tip-card"><div class="tip-ico">🚫</div><div><div class="tip-title">Avoid These Immediately</div><div class="tip-text">Cut: maida (refined flour), biscuits, namkeen, cold drinks, excessive chai with sugar, fried snacks. These spike insulin and directly increase belly fat. Swap for whole food versions.</div></div></div>
+    <div class="tip-card"><div class="tip-ico">💧</div><div><div class="tip-title">Hydration Protocol</div><div class="tip-text">Summer: 4.5–5L/day. Winter: 2.5–3L/day. Drink 500ml on waking. Sip during exercise. Dehydration of just 2% reduces performance by 20–30%. Always carry water.</div></div></div>
+    <div class="tip-card"><div class="tip-ico">🥩</div><div><div class="tip-title">Protein at Every Single Meal</div><div class="tip-text">Your body uses ~30–40g protein per meal max. Spread it across 5–6 meals. Never skip protein. If you skip a meal — at least have a glass of milk + sattu.</div></div></div>
+    <div class="tip-card"><div class="tip-ico">🌿</div><div><div class="tip-title">Only Supplements You Need</div><div class="tip-text">Vitamin D3 (1000–2000 IU) — most Indians are deficient. B12 (if vegetarian). Ashwagandha (300mg at night). Zinc (15mg with dinner). That's it. Everything else is food.</div></div></div>
+    <div class="tip-card"><div class="tip-ico">🔁</div><div><div class="tip-title">Consistency Beats Perfection</div><div class="tip-text">4 imperfect workouts beat 1 perfect one. Missed a meal? No problem — just don't miss two. Missed a workout? Do 15 push-ups and consider the day a win. Never quit.</div></div></div>
+    <div class="tip-card"><div class="tip-ico">📋</div><div><div class="tip-title">Log Your Workouts</div><div class="tip-text">Write down sets, reps, and rest time every workout. A notebook or phone notes works perfectly. You cannot progress what you don't track. Beat last week's numbers.</div></div></div>
+    <div class="tip-card"><div class="tip-ico">🧘</div><div><div class="tip-title">Manage Stress</div><div class="tip-text">Chronic stress = high cortisol = belly fat + muscle loss. Daily 5-minute deep breathing, walking, or even 10 minutes of stretching dramatically lowers cortisol and speeds results.</div></div></div>
+    <div class="tip-card"><div class="tip-ico">🚿</div><div><div class="tip-title">Post-Workout Nutrition Window</div><div class="tip-text">Eat within 45 minutes after training. Your post-workout meal (milk + sattu + sweet potato) should be your fastest meal of the day. This is the anabolic window — use it.</div></div></div>
+    <div class="tip-card"><div class="tip-ico">⚖️</div><div><div class="tip-title">Weigh Yourself Correctly</div><div class="tip-text">Weigh only on Sunday morning, after toilet, before eating, without clothes. Take the 4-week average — not weekly fluctuations. Weight varies ±1–2kg daily from water and food.</div></div></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-brand"><em>Fit</em>Forge</div>
+  <p>A complete home transformation plan — full body strength, muscle building, and fat loss for a 25-year-old skinny-fat physique using two 10kg dumbbells.</p>
+  <p>Designed for Indian climate · Budget Indian meals · No gym required · 12-month road map</p>
+  <div class="disclaimer">⚠️ Consult a physician before beginning any exercise or dietary program. Results vary based on individual genetics, consistency, and lifestyle. This plan is for educational and motivational purposes.</div>
+</footer>
+
+<script>
+// Tab switching
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Scroll reveal
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.07 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Active nav highlight
+const secs = document.querySelectorAll('[id]');
+const links = document.querySelectorAll('nav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  secs.forEach(s => { if(window.scrollY >= s.offsetTop - 140) cur = s.id; });
+  links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+}, { passive: true });
+</script>
+</body>
+</html>
